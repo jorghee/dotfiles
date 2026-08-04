@@ -1,0 +1,11 @@
+# Local data and credentials
+**/github-copilot/
+**/*.db
+**/*.db-wal
+**/*.db-shm
+
+# Temporal and state files
+**/zsh/.zcompdump*
+**/mpd/mpd.state
+**/nvim/lazy-lock.json
+**/dconf/user
