@@ -2,11 +2,24 @@
 ## PATH & ENV Var
 ##
 
-# Bun initialize
-export PATH="/home/george/.bun/bin:$PATH"
+# App Environments
+export BUN_INSTALL="$HOME/.bun"
+export VOLTA_HOME="$HOME/.volta"
 
-# Temporal initialize
-export PATH="/home/george/.temporalio/bin:$PATH"
+# Consolidate PATH (typeset -U ensures no duplicates)
+typeset -U path PATH
+path=(
+  "$HOME/.local/bin"
+  "$HOME/go/bin"
+  "$HOME/.cargo/bin"
+  "$VOLTA_HOME/bin"
+  "$BUN_INSTALL/bin"
+  "$HOME/.temporalio/bin"
+  $path
+)
+
+# Bun completions
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
 # conda initialize
 # Contents within this block are managed by 'conda init'
@@ -34,15 +47,6 @@ else
 fi
 unset __mamba_setup
 
-# Export to build projects with Go programming language
-export PATH="$HOME/go/bin:$PATH"
-
-# volta settings
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
-
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.cargo/bin:$PATH"
 export GPG_TTY="${TTY:-$(tty)}"
 
 export SUDO_PROMPT="passwd: "
