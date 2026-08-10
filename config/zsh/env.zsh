@@ -21,38 +21,61 @@ path=(
 # Bun completions
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
-# conda initialize
-# Contents within this block are managed by 'conda init'
-__conda_setup="$('/home/george/miniforge3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/home/george/miniforge3/etc/profile.d/conda.sh" ]; then
-        . "/home/george/miniforge3/etc/profile.d/conda.sh"
-    else
-        export PATH="/home/george/miniforge3/bin:$PATH"
-    fi
-fi
-unset __conda_setup
+# miniforge3 on-demand initialization
+function load_conda_environment() {
+    export CONDA_AUTO_ACTIVATE_BASE=false
+    local miniforge_path="/home/george/miniforge3"
 
-# mamba initialize
-# Contents within this block are managed by 'mamba shell init'
-export MAMBA_EXE='/home/george/miniforge3/bin/mamba';
-export MAMBA_ROOT_PREFIX='/home/george/miniforge3';
-__mamba_setup="$("$MAMBA_EXE" shell hook --shell zsh --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__mamba_setup"
-else
-    alias mamba="$MAMBA_EXE"  # Fallback on help from mamba activate
-fi
-unset __mamba_setup
+    if [[ -x "$miniforge_path/bin/conda" ]]; then
+        local __conda_setup
+        __conda_setup="$("$miniforge_path/bin/conda" 'shell.zsh' 'hook' 2> /dev/null)"
+        if [[ $? -eq 0 ]]; then
+            eval "$__conda_setup"
+        elif [[ -f "$miniforge_path/etc/profile.d/conda.sh" ]]; then
+            source "$miniforge_path/etc/profile.d/conda.sh"
+        else
+            export PATH="$miniforge_path/bin:$PATH"
+        fi
+        unset __conda_setup
+    fi
+
+    if [[ -x "$miniforge_path/bin/mamba" ]]; then
+        export MAMBA_EXE="$miniforge_path/bin/mamba"
+        export MAMBA_ROOT_PREFIX="$miniforge_path"
+        
+        local __mamba_setup
+        __mamba_setup="$("$MAMBA_EXE" shell hook --shell zsh --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
+        if [[ $? -eq 0 ]]; then
+            eval "$__mamba_setup"
+        else
+            alias mamba="$MAMBA_EXE"
+        fi
+        unset __mamba_setup
+    fi
+
+    if [[ -n "$CONDA_SHLVL" && "$CONDA_SHLVL" -gt 0 ]]; then
+        echo "Miniforge hooks loaded. Environment is already active (Level: $CONDA_SHLVL)."
+        return 0
+    fi
+
+    if command -v conda &> /dev/null; then
+        conda activate base
+        echo "Miniforge (Conda/Mamba) stack successfully spawned."
+    else
+        echo "Error: Miniforge initialization hooks failed to execute." >&2
+        return 1
+    fi
+}
+
+# Production alias for immediate environment activation
+alias sys-conda="load_conda_environment"
 
 export GPG_TTY="${TTY:-$(tty)}"
 
 export SUDO_PROMPT="passwd: "
-export TERMINAL="wezterm"
+export TERMINAL="kitty"
 export BROWSER="firefox"
-export VISUAL="nvim"
+export VISUAL="antigravity-ide"
 export EDITOR="nvim"
 
 export XDG_CONFIG_HOME="$HOME/.config"
