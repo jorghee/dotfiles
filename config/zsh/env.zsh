@@ -67,9 +67,6 @@ function load_conda_environment() {
     fi
 }
 
-# Production alias for immediate environment activation
-alias sys-conda="load_conda_environment"
-
 export GPG_TTY="${TTY:-$(tty)}"
 
 export SUDO_PROMPT="passwd: "

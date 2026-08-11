@@ -4,6 +4,9 @@
 
 alias avante='nvim -c "lua vim.defer_fn(function()require(\"avante.api\").zen_mode()end, 100)"'
 
+# Production alias for immediate environment activation
+alias sys-conda="load_conda_environment"
+
 alias mtar='tar -zcvf' # mtar <compress_file> <file_list>
 alias utar='tar -zxvf' # utar <compress_file>
 alias mz='zip -r' # mz <compress_file> <file_list>
