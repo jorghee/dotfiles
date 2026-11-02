@@ -7,7 +7,6 @@ local mainMod = "SUPER"
 
 --------------------------------------------------------------------------------
 -- Window Actions
---------------------------------------------------------------------------------
 -- Close active window
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
@@ -37,7 +36,6 @@ end)
 
 --------------------------------------------------------------------------------
 -- Focus Movement
---------------------------------------------------------------------------------
 hl.bind(mainMod .. " + H",     hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + L",     hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + K",     hl.dsp.focus({ direction = "up" }))
@@ -49,7 +47,6 @@ hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
 --------------------------------------------------------------------------------
 -- Move Window in Layout
---------------------------------------------------------------------------------
 hl.bind(mainMod .. " + SHIFT + H",     hl.dsp.window.move({ direction = "left" }))
 hl.bind(mainMod .. " + SHIFT + L",     hl.dsp.window.move({ direction = "right" }))
 hl.bind(mainMod .. " + SHIFT + K",     hl.dsp.window.move({ direction = "up" }))
@@ -61,7 +58,6 @@ hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }
 
 --------------------------------------------------------------------------------
 -- Resize Active Window (Continuous / Repeating)
---------------------------------------------------------------------------------
 hl.bind(mainMod .. " + CTRL + H",     hl.dsp.window.resize({ x = -30, y = 0,   relative = true }), { repeating = true })
 hl.bind(mainMod .. " + CTRL + L",     hl.dsp.window.resize({ x = 30,  y = 0,   relative = true }), { repeating = true })
 hl.bind(mainMod .. " + CTRL + K",     hl.dsp.window.resize({ x = 0,   y = -30, relative = true }), { repeating = true })
@@ -73,7 +69,6 @@ hl.bind(mainMod .. " + CTRL + Down",  hl.dsp.window.resize({ x = 0,   y = 30,  r
 
 --------------------------------------------------------------------------------
 -- Relative Motion / Precise Pixel Shifting
---------------------------------------------------------------------------------
 hl.bind(mainMod .. " + SHIFT + CTRL + H", hl.dsp.window.move({ x = -20, y = 0,   relative = true }))
 hl.bind(mainMod .. " + SHIFT + CTRL + L", hl.dsp.window.move({ x = 20,  y = 0,   relative = true }))
 hl.bind(mainMod .. " + SHIFT + CTRL + K", hl.dsp.window.move({ x = 0,   y = -20, relative = true }))
@@ -81,7 +76,6 @@ hl.bind(mainMod .. " + SHIFT + CTRL + J", hl.dsp.window.move({ x = 0,   y = 20, 
 
 --------------------------------------------------------------------------------
 -- Mouse and Key Drag / Resize
---------------------------------------------------------------------------------
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 hl.bind(mainMod .. " + Z",         hl.dsp.window.drag())

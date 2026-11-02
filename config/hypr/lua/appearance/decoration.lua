@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------
 -- Window Decoration and Visual Effects
--- Rounding, transparency, and background blur passes
+-- Rounding and background blur passes
 -- Reference: https://wiki.hypr.land/configuring/core/config-options/#decoration
 --------------------------------------------------------------------------------
 

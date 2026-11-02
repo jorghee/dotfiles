@@ -40,7 +40,7 @@ All configuration files reside under `lua/` and are orchestrated by the main ent
     │   ├── workspaces.lua       # Workspaces 1–10 and special magic scratchpad
     │   └── media.lua            # Hardware media keys (pamixer, playerctl, brightnessctl, OBS)
     └── rules/
-        ├── windows.lua          # Window rules (floating dialogs, opacity per application)
+        ├── windows.lua          # Window rules (floating dialogs and application behaviors)
         └── layers.lua           # Layer surface rules (blur and no-animation for tofi, dunst, slurp)
 ```
 
@@ -63,7 +63,7 @@ All configuration files reside under `lua/` and are orchestrated by the main ent
 - **Aesthetics & Motion:**
   - Smooth Bézier animations for window opens, moves, fades, and workspace transitions.
   - Multi-pass dual kawase blur with vibrancy tuning and rounded window borders (10px).
-  - Consistent window opacities tuned across terminal, editors, and web browsers.
+  - Fully opaque application windows (1.0 opacity) without distraction or transparency artifacts.
 - **Wallpaper Daemon:** Wayland wallpaper management handled via `awww-daemon` and `awww img` with smooth outer transitions, resolving assets from the shared dotfiles directory.
 - **Lockscreen & Idle Management:**
   - `hyprlock`: Blurred lockscreen background, Catppuccin-styled circular avatar, and password field.

@@ -11,7 +11,6 @@ package.path = hypr_dir .. "?.lua;" .. hypr_dir .. "lua/?.lua;" .. package.path
 
 --------------------------------------------------------------------------------
 -- Core System Configuration
---------------------------------------------------------------------------------
 -- Environment variables must be set before graphics and toolkits initialize
 require("lua.core.env")
 
@@ -26,11 +25,10 @@ require("lua.core.permissions")
 
 --------------------------------------------------------------------------------
 -- Visual Appearance & Decorations
---------------------------------------------------------------------------------
 -- General options, layout (dwindle), input settings, and devices
 require("lua.appearance.general")
 
--- Window decorations, rounding, opacity, and blur passes
+-- Window decorations, rounding, and blur passes
 require("lua.appearance.decoration")
 
 -- Animation curves and motion definitions
@@ -38,7 +36,6 @@ require("lua.appearance.animations")
 
 --------------------------------------------------------------------------------
 -- Keybindings and Input Controls
---------------------------------------------------------------------------------
 -- Application launchers and system tools
 require("lua.bindings.apps")
 
@@ -53,8 +50,7 @@ require("lua.bindings.media")
 
 --------------------------------------------------------------------------------
 -- Rules and Behavioral Policies
---------------------------------------------------------------------------------
--- Window rules (floating, opacity, class matches)
+-- Window rules (floating, dialogs, class matches)
 require("lua.rules.windows")
 
 -- Layer rules (tofi, dunst, selection, hyprpicker)
