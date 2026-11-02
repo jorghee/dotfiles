@@ -8,8 +8,10 @@ local home = os.getenv("HOME") or ""
 local wallpaper = home .. "/.config/assets/backgrounds/cat_leaves.png"
 
 hl.on("hyprland.start", function()
-    -- Sync systemd and D-Bus session environment
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    -- Sync systemd and D-Bus session environment for desktop portals and Wayland apps
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DISPLAY HYPRLAND_INSTANCE_SIGNATURE")
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DISPLAY HYPRLAND_INSTANCE_SIGNATURE")
+    hl.exec_cmd("systemctl --user restart xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland")
 
     -- Polkit authentication agent (ensure QT_STYLE_OVERRIDE is unset for KDE agent)
     hl.exec_cmd("env --unset=QT_STYLE_OVERRIDE /usr/lib/polkit-kde-authentication-agent-1")
