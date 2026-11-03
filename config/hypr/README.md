@@ -23,6 +23,7 @@ All configuration files reside under `lua/` and are orchestrated by the main ent
 ├── hyprlock.conf                # GPU-accelerated lockscreen configuration
 ├── README.md                    # Documentation of the configuration architecture
 ├── scripts/
+│   ├── nightlight.sh            # Manual night light / reading mode controller (hyprsunset + Waybar RT signal)
 │   └── screenshot.sh            # Defensive screenshot & compression wrapper (grimblast + magick)
 └── lua/
     ├── core/
@@ -68,6 +69,7 @@ All configuration files reside under `lua/` and are orchestrated by the main ent
 - **Lockscreen & Idle Management:**
   - `hyprlock`: Blurred lockscreen background, Catppuccin-styled circular avatar, and password field.
   - `hypridle`: Progressive timeouts (backlight dim at 1m, lock at 2m, DPMS off at 5m, suspend at 15m).
+- **Night Light / Reading Mode (`hyprsunset`):** Manual warm color temperature (4000K) toggle via `SUPER + ALT + N` or the Waybar status bar icon with instantaneous bidirectional state synchronization using real-time RTMIN signals and zero idle daemon overhead.
 - **Screenshots:** Automated screen/window/area capture via `scripts/screenshot.sh` using `grimblast` with automatic JPG optimization via ImageMagick (`magick`) and animation suppression on layer selection.
 
 ---
@@ -100,4 +102,5 @@ This configuration is structured to work seamlessly with symlinked dotfile repos
 - [Hyprland Lua Configuration Guide](https://wiki.hypr.land/configuring/)
 - [Hyprland Dispatchers & Lua API](https://wiki.hypr.land/configuring/binds/)
 - [Hyprland Window & Layer Rules](https://wiki.hypr.land/configuring/rules/)
+- [Hyprsunset Application & Protocol](https://github.com/hyprwm/hyprsunset)
 - [Awww Wayland Wallpaper Daemon](https://wiki.hypr.land/)

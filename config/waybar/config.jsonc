@@ -16,6 +16,7 @@
         "cpu",
         "network",
         "battery",
+        "custom/nightlight",
         "backlight",
         "pulseaudio",
         "pulseaudio#microphone"
@@ -50,6 +51,15 @@
                 "days": "<span color='#555869'><b>{}</b></span>"
             }
         }
+    },
+
+    "custom/nightlight": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "~/.config/hypr/scripts/nightlight.sh status",
+        "on-click": "~/.config/hypr/scripts/nightlight.sh toggle",
+        "signal": 8,
+        "tooltip": true
     },
 
     "backlight": {

@@ -25,6 +25,12 @@ hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl s +5%"),      { 
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl s 5%-"),      { locked = true, repeating = true })
 
 --------------------------------------------------------------------------------
+-- Night Light / Reading Mode (hyprsunset)
+local home = os.getenv("HOME") or ""
+local nightlight = home .. "/.config/hypr/scripts/nightlight.sh"
+hl.bind("SUPER + ALT + N", hl.dsp.exec_cmd(nightlight .. " toggle"))
+
+--------------------------------------------------------------------------------
 -- OBS Studio Recording Triggers
 hl.bind("SUPER + Return",         hl.dsp.exec_cmd("obs-cmd recording start"))
 hl.bind("SUPER + SHIFT + Return", hl.dsp.exec_cmd("obs-cmd recording stop"))
