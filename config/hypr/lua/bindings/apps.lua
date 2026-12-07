@@ -7,7 +7,7 @@ local mainMod = "SUPER"
 
 -- Default program definitions
 local terminal     = "kitty"
-local file_manager = "nautilus"
+local file_manager = "thunar"
 local menu         = "tofi-drun -c ~/.config/tofi/configA --drun-launch=true"
 local browser      = "firefox"
 local notes        = "obsidian"
